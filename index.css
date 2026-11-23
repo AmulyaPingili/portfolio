@@ -165,6 +165,11 @@ body.light-mode .nav-link:hover { color: var(--maroon); }
   color: var(--ink); margin-bottom: 12px; font-weight: 700;
 }
 .nb-headline em { color: var(--maroon); font-style: italic; }
+.nb-bio {
+  max-width: 62ch; margin: 0 0 14px;
+  font-family: var(--sans); font-size: 1rem; line-height: 1.55;
+  color: var(--muted);
+}
 .nb-tagline {
   font-family: var(--sans); font-size: 1.15rem;
   color: var(--muted); font-style: italic; margin-bottom: 30px;
