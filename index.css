@@ -261,11 +261,11 @@ body.light-mode .sec-title { color: var(--maroon); }
 .proj-scatter { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
 .proj-card {
   background: var(--surface); color: var(--ink); border-radius: 8px; overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0,0,0,.15); transition: transform .3s ease, box-shadow .3s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,.15); transition: transform 0.3s;
 }
-.proj-card:hover { transform: translateY(-6px) rotate(-.35deg); box-shadow: 0 22px 50px rgba(0,0,0,.2); }
+.proj-card:hover { transform: translateY(-10px); }
 .proj-img { width: 100%; height: 200px; }
-.proj-img img { display: block; width: 100%; height: 100%; object-fit: cover; background: #e9e2d8; }
+.proj-img img { width: 100%; height: 100%; object-fit: cover; }
 .proj-ph { display: flex; align-items: center; justify-content: center; }
 .ph-label { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; color: rgba(255,255,255,.22); letter-spacing: .12em; }
 .proj-body { padding: 24px; }
@@ -319,16 +319,6 @@ footer { text-align: center; padding: 100px 0; border-top: 1px solid rgba(255,25
 .footer-sig { font-family: var(--name-font); font-size: 2.8rem; color: var(--maroon); margin-bottom: 8px; }
 .footer-note { font-size: .9rem; opacity: 0.5; }
 
-/* Subtle movement that keeps the scrapbook character intact. */
-.section { transition: opacity .55s ease, transform .55s ease; }
-.section.js-pending { opacity: 0; transform: translateY(18px); }
-.section.js-visible { opacity: 1; transform: translateY(0); }
-.nav-link.is-current { color: var(--gold); }
-.nav-link.is-current::after {
-  content: ""; display: block; height: 2px; margin-top: 4px;
-  background: currentColor; transform: rotate(-2deg);
-}
-
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
   .notebook-card, .postcard { grid-template-columns: 1fr; }
@@ -352,9 +342,4 @@ footer { text-align: center; padding: 100px 0; border-top: 1px solid rgba(255,25
   .exp-co { font-size: 1.6rem; }
   .postcard { padding: 25px; }
   .pc-title { font-size: 2rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
-  .section.js-pending { opacity: 1; transform: none; }
 }

@@ -22,33 +22,6 @@ window.addEventListener('load', () => {
   setTimeout(startTyping, 600);
 });
 
-/* Reveal sections gently and show where the reader is. */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sections = [...document.querySelectorAll('.section')];
-const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
-
-if (!reduceMotion && 'IntersectionObserver' in window) {
-  sections.forEach(section => section.classList.add('js-pending'));
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.remove('js-pending');
-      entry.target.classList.add('js-visible');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: .08, rootMargin: '0px 0px -5% 0px' });
-  sections.forEach(section => revealObserver.observe(section));
-}
-
-if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver(entries => {
-    const current = entries.find(entry => entry.isIntersecting);
-    if (!current) return;
-    navLinks.forEach(link => link.classList.toggle('is-current', link.hash === `#${current.target.id}`));
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  sections.forEach(section => sectionObserver.observe(section));
-}
-
 /* profile.json typing animation */
 (function() {
   const lines = [
