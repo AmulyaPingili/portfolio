@@ -27,11 +27,10 @@ window.addEventListener('load', () => {
   const lines = [
     { text: '// Sai Amulya Pingili',          html: '<span class="t-cmnt">// Sai Amulya Pingili</span>' },
     { text: '{',                                html: '{' },
-    { text: '  "role": "AI Data Scientist",',  html: '  <span class="t-key">"role"</span>: <span class="t-str">"AI Data Scientist"</span>,' },
+    { text: '  "role": "AI Solutions & Cloud",',  html: '  <span class="t-key">"role"</span>: <span class="t-str">"AI Solutions & Cloud"</span>,' },
     { text: '  "school": "Arizona State University",', html: '  <span class="t-key">"school"</span>: <span class="t-str">"Arizona State University"</span>,' },
-    { text: '  "gpa": 3.97,',                  html: '  <span class="t-key">"gpa"</span>: <span class="t-num">3.97</span>,' },
-    { text: '  "hackathons": 4,',              html: '  <span class="t-key">"hackathons"</span>: <span class="t-num">4</span>,' },
-    { text: '  "open_to": "full-time roles"',  html: '  <span class="t-key">"open_to"</span>: <span class="t-str">"full-time roles"</span>' },
+    { text: '  "location": "Old Bridge, NJ",', html: '  <span class="t-key">"location"</span>: <span class="t-str">"Old Bridge, NJ"</span>,' },
+    { text: '  "open_to": "AI, FDE, data roles"',  html: '  <span class="t-key">"open_to"</span>: <span class="t-str">"AI, FDE, data roles"</span>' },
     { text: '}',                                html: '}' },
   ];
 
