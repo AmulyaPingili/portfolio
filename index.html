@@ -85,6 +85,8 @@
 </head>
 
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ── SIDE DOODLES ── -->
@@ -174,6 +176,9 @@
       <a href="#projects" class="nav-link">projects</a>
       <a href="#certs" class="nav-link">certifications</a>
       <a href="#contact" class="nav-link">connect</a>
+      <button class="command-trigger" type="button" data-command-open aria-label="Open quick navigation">
+        <span>quick jump</span><kbd>Ctrl K</kbd>
+      </button>
       <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
         <i class="fas fa-moon"></i>
       </button>
@@ -233,10 +238,18 @@
 
           <div class="hero-btns">
             <a href="https://linkedin.com/in/amulyapingili/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+            <a href="https://github.com/AmulyaPingili" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+            <button type="button" class="btn btn-command" data-command-open>Explore portfolio <span aria-hidden="true">↗</span></button>
           </div>
         </div>
       </div>
     </section>
+
+    <aside class="signal-strip" aria-label="Current status">
+      <div class="signal-status"><span class="signal-dot" aria-hidden="true"></span>currently building</div>
+      <div class="signal-copy"><strong>AI solutions + cloud systems at Artizent</strong><span>Databricks · MCP · retrieval · backend</span></div>
+      <button type="button" class="signal-action" data-command-open>navigate <span aria-hidden="true">Ctrl K</span></button>
+    </aside>
 
     <!-- ── EDUCATION ── -->
     <section class="section" id="edu">
@@ -626,6 +639,35 @@
     </footer>
 
   </div><!-- /page -->
+
+  <div class="command-palette" id="command-palette" hidden>
+    <div class="command-backdrop" data-command-close></div>
+    <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title">
+      <div class="command-head">
+        <div>
+          <span class="command-kicker">portfolio navigator</span>
+          <h2 id="command-title">Where should we go?</h2>
+        </div>
+        <button type="button" class="command-close" data-command-close aria-label="Close quick navigation">Esc</button>
+      </div>
+      <label class="command-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <span class="sr-only">Filter destinations</span>
+        <input id="command-input" type="search" placeholder="Type a section or destination…" autocomplete="off">
+      </label>
+      <div class="command-list" role="listbox" aria-label="Portfolio destinations">
+        <button type="button" class="command-item" data-target="#about"><span>01</span><strong>About</strong><small>profile + impact</small></button>
+        <button type="button" class="command-item" data-target="#edu"><span>02</span><strong>Education</strong><small>academic log</small></button>
+        <button type="button" class="command-item" data-target="#exp"><span>03</span><strong>Experience</strong><small>systems shipped</small></button>
+        <button type="button" class="command-item" data-target="#projects"><span>04</span><strong>Projects</strong><small>work samples</small></button>
+        <button type="button" class="command-item" data-target="#certs"><span>05</span><strong>Certifications</strong><small>credentials</small></button>
+        <button type="button" class="command-item" data-target="#contact"><span>06</span><strong>Contact</strong><small>start a conversation</small></button>
+        <a class="command-item" href="https://github.com/AmulyaPingili" target="_blank" rel="noopener noreferrer"><span>↗</span><strong>GitHub</strong><small>code + repositories</small></a>
+        <a class="command-item" href="https://linkedin.com/in/amulyapingili/" target="_blank" rel="noopener noreferrer"><span>↗</span><strong>LinkedIn</strong><small>professional profile</small></a>
+      </div>
+      <div class="command-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+    </section>
+  </div>
 
   <script src="index.js"></script>
 </body>
